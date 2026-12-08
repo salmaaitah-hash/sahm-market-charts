@@ -71,11 +71,14 @@ def generate_chart(symbol, api_key):
     return response.content
 
 
-
 def send_chart(name, symbol, image, webhook_url):
     import json
 
-    market = "🇸🇦 السوق السعودي" if symbol.startswith("TADAWUL:") else "🇺🇸 السوق الأمريكي"
+    market = (
+        "🇸🇦 السوق السعودي"
+        if symbol.startswith("TADAWUL:")
+        else "🇺🇸 السوق الأمريكي"
+    )
 
     chart_names = {
         "TADAWUL:TASI": "مؤشر تاسي",
@@ -87,11 +90,12 @@ def send_chart(name, symbol, image, webhook_url):
     chart_name = chart_names.get(symbol, name)
 
     message = (
-    f"{market}\n"
-    f"📈 **{chart_name}**\n"
-    "⏱️ الإطار الزمني: ساعة واحدة (1H)\n\n"
-    "💚 تابع حركة السوق عبر الشارت المرفق"
-)
+        "📊 **تحديث الأسواق المالية | الديوانية** 💚\n\n"
+        f"{market}\n"
+        f"📈 **{chart_name}**\n"
+        "⏱️ الإطار الزمني: ساعة واحدة (1H)\n\n"
+        "💚 تابع حركة السوق عبر الشارت المرفق"
+    )
 
     filename = symbol.replace(":", "_") + ".png"
 
@@ -118,7 +122,6 @@ def send_chart(name, symbol, image, webhook_url):
 
     response.raise_for_status()
     print(f"Posted chart: {name}")
-
 
 
 def main():
